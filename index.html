@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portfolio | Home</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:
+  linear-gradient(rgba(15,23,42,0.92),rgba(15,23,42,0.92)),
+  url("background.jpg");
+  background-size:cover;
+  background-position:center;
+  color:white;
+}
+
+/* NAVBAR */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 40px;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:600;
+  color:#a5b4fc;
+}
+
+/* HAMBURGER */
+.hamburger{
+  cursor:pointer;
+  z-index:1001;
+}
+
+.hamburger div{
+  width:26px;
+  height:3px;
+  background:#a5b4fc;
+  margin:5px 0;
+}
+
+/* MENU PANEL */
+.menu-panel{
+  position:fixed;
+  top:0;
+  right:-100%;
+  width:260px;
+  height:100vh;
+  background:#020617;
+  padding:60px 30px;
+  transition:0.4s ease;
+  z-index:1000;
+}
+
+.menu-panel.active{
+  right:0;
+}
+
+.menu-panel a{
+  display:block;
+  color:#c7d2fe;
+  text-decoration:none;
+  font-size:18px;
+  margin-bottom:22px;
+}
+
+.menu-panel a:hover{
+  color:#818cf8;
+}
+
+/* HERO */
+.hero{
+  display:flex;
+  flex-wrap:wrap;
+  gap:40px;
+  padding:60px 40px;
+  align-items:center;
+}
+
+.hero-text{
+  flex:1;
+  min-width:280px;
+}
+
+.hero-text h1{
+  font-size:42px;
+}
+
+.hero-text span{
+  color:#818cf8;
+}
+
+.hero-text p{
+  margin:15px 0 25px;
+  color:#cbd5f5;
+}
+
+.hero-icons i{
+  font-size:26px;
+  margin-right:12px;
+  color:#a5b4fc;
+}
+
+.hero-buttons button{
+  padding:12px 22px;
+  border:none;
+  border-radius:25px;
+  margin-right:10px;
+  cursor:pointer;
+}
+
+.btn-main{
+  background:#6366f1;
+  color:white;
+}
+
+.btn-outline{
+  background:transparent;
+  border:1px solid #6366f1;
+  color:#c7d2fe;
+}
+
+/* IMAGE */
+.hero-img{
+  flex:1;
+  text-align:center;
+}
+
+.hero-img img{
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  object-fit:cover;
+  border:5px solid #6366f1;
+}
+
+/* BOXES */
+.box-section{
+  padding:40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+
+.box{
+  background:rgba(17,24,39,0.9);
+  padding:25px;
+  border-radius:16px;
+}
+
+.box h3{
+  color:#a5b4fc;
+  margin-bottom:10px;
+}
+
+.box p{
+  font-size:14px;
+  color:#cbd5f5;
+}
+
+.message-box input,
+.message-box textarea{
+  width:100%;
+  margin-top:10px;
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  background:#020617;
+  color:white;
+}
+
+.message-box button{
+  margin-top:12px;
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:20px;
+  background:#6366f1;
+  color:white;
+  cursor:pointer;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  font-size:14px;
+  color:#94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">My Portfolio</div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+</nav>
+
+<!-- MENU -->
+<div class="menu-panel" id="menu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="projects.html">Projects</a>
+  <a href="skills.html">Skills</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1><span>Unaizah Sohail</span></h1>
+    <p>Computer Science student building elegant & meaningful digital solutions.</p>
+
+    <div class="hero-icons">
+      <i class="fas fa-laptop-code"></i>
+      <i class="fas fa-code"></i>
+      <i class="fas fa-database"></i>
+      <i class="fas fa-brain"></i>
+    </div>
+
+    <div class="hero-buttons">
+      <button class="btn-main">View Projects</button>
+      <button class="btn-outline">Contact</button>
+    </div>
+  </div>
+
+  <div class="hero-img">
+    <img src="mine.png" alt="Profile">
+  </div>
+</section>
+
+<!-- BOXES -->
+<section class="box-section">
+  <div class="box">
+    <h3>Introduction</h3>
+    <p>Focused on modern development, clean UI and strong logic.</p>
+  </div>
+
+  <div class="box">
+    <h3>Reviews</h3>
+    <p>“Strong technical understanding with professional presentation.”</p>
+  </div>
+
+  <div class="box message-box">
+    <h3>Send Message</h3>
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <textarea rows="3" placeholder="Message"></textarea>
+    <button>Send</button>
+  </div>
+</section>
+
+<footer>© 2025 Professional Portfolio</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

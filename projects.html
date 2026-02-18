@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:
+  linear-gradient(rgba(15,23,42,0.93),rgba(15,23,42,0.93)),
+  url("background.jpg");
+  background-size:cover;
+  background-position:center;
+  color:white;
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 40px;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:600;
+  color:#a5b4fc;
+}
+
+.hamburger{
+  cursor:pointer;
+}
+.hamburger div{
+  width:26px;
+  height:3px;
+  background:#a5b4fc;
+  margin:5px 0;
+}
+
+/* MENU */
+.menu-panel{
+  position:fixed;
+  top:0;
+  right:-100%;
+  width:260px;
+  height:100vh;
+  background:#020617;
+  padding:60px 30px;
+  transition:0.4s;
+  z-index:1000;
+}
+.menu-panel.active{ right:0; }
+.menu-panel a{
+  display:block;
+  color:#c7d2fe;
+  text-decoration:none;
+  font-size:18px;
+  margin-bottom:22px;
+}
+
+/* HEADER */
+.header{
+  padding:60px 40px 20px;
+}
+.header h1{
+  font-size:38px;
+  color:#818cf8;
+}
+
+/* PROJECT SECTION */
+.project-section{
+  padding:40px;
+  display:flex;
+  flex-direction:column;
+  gap:40px;
+}
+
+.project-box{
+  background:rgba(17,24,39,0.9);
+  border-radius:20px;
+  padding:30px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:30px;
+}
+
+.project-text{
+  flex:1;
+  min-width:260px;
+}
+
+.project-text h2{
+  color:#a5b4fc;
+  margin-bottom:10px;
+}
+
+.project-text p{
+  font-size:14px;
+  color:#cbd5f5;
+  line-height:1.6;
+  margin-bottom:12px;
+}
+
+.project-text span{
+  color:#818cf8;
+  font-size:13px;
+}
+
+.project-text button{
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#6366f1;
+  color:white;
+  cursor:pointer;
+}
+
+/* IMAGE */
+.project-media{
+  flex:1;
+  min-width:260px;
+}
+
+.project-media img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:15px;
+}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.75);
+  justify-content:center;
+  align-items:center;
+  z-index:2000;
+}
+
+.modal-content{
+  background:#020617;
+  width:90%;
+  max-width:750px;
+  padding:25px;
+  border-radius:18px;
+}
+
+.modal-content img,
+.modal-content video{
+  width:100%;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+
+.close{
+  text-align:right;
+  color:#a5b4fc;
+  cursor:pointer;
+  font-size:18px;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  color:#94a3b8;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">My Portfolio</div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <div></div><div></div><div></div>
+  </div>
+</nav>
+
+<!-- MENU -->
+<div class="menu-panel" id="menu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="projects.html">Projects</a>
+  <a href="skills.html">Skills</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- HEADER -->
+<section class="header">
+  <h1>Projects</h1>
+</section>
+
+<!-- PROJECTS -->
+<section class="project-section">
+
+  <!-- FAKE NEWS -->
+  <div class="project-box">
+    <div class="project-text">
+      <h2>Fake News Detection Application</h2>
+      <p>
+        A machine learning–based application that classifies news as
+        real or fake using dataset-driven verification techniques.
+      </p>
+      <span>ML • NLP • Python • Dataset-based Analysis</span>
+      <br>
+      <button onclick="openModal('fake_news.jpg','fake_news.mp4')">
+        View Details
+      </button>
+    </div>
+    <div class="project-media">
+      <img src="fake_news.jpg" alt="Fake News Project">
+    </div>
+  </div>
+
+  <!-- CATARACT -->
+  <div class="project-box">
+    <div class="project-text">
+      <h2>Cataract Detection Website</h2>
+      <p>
+        A web-based system for early cataract detection using
+        CNN and SVM models trained on eye image datasets.
+      </p>
+      <span>Deep Learning • CNN • SVM • Medical Imaging</span>
+      <br>
+      <button onclick="openModal('cataract.jpg','cataract.mp4')">
+        View Details
+      </button>
+    </div>
+    <div class="project-media">
+      <img src="cataract.jpg" alt="Cataract Detection">
+    </div>
+  </div>
+
+  <!-- FITNESS -->
+  <div class="project-box">
+    <div class="project-text">
+      <h2>Fitness & Workout Application</h2>
+      <p>
+        A fitness application that allows users to select goals,
+        track workouts, and monitor progress through a clean UI.
+      </p>
+      <span>Mobile App • UI/UX • Goal Tracking</span>
+      <br>
+      <button onclick="openModal('fitness.jpg','fitness.mp4')">
+        View Details
+      </button>
+    </div>
+    <div class="project-media">
+      <img src="fitness.jpg" alt="Fitness App">
+    </div>
+  </div>
+
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <div class="close" onclick="closeModal()">✖</div>
+    <img id="modalImg">
+    <video id="modalVideo" controls></video>
+    <p style="color:#cbd5f5;font-size:14px">
+      Detailed explanation, workflow, and outcome of the project.
+    </p>
+  </div>
+</div>
+
+<footer>© 2025 Professional Portfolio</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("active");
+}
+
+function openModal(img, video){
+  document.getElementById("modal").style.display="flex";
+  document.getElementById("modalImg").src = img;
+  document.getElementById("modalVideo").src = video;
+}
+
+function closeModal(){
+  document.getElementById("modal").style.display="none";
+  document.getElementById("modalVideo").pause();
+}
+</script>
+
+</body>
+</html>

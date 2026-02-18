@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:
+  linear-gradient(rgba(15,23,42,0.93),rgba(15,23,42,0.93)),
+  url("background.jpg");
+  background-size:cover;
+  background-position:center;
+  color:white;
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 40px;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:600;
+  color:#a5b4fc;
+}
+
+.hamburger{
+  cursor:pointer;
+}
+
+.hamburger div{
+  width:26px;
+  height:3px;
+  background:#a5b4fc;
+  margin:5px 0;
+}
+
+/* MENU */
+.menu-panel{
+  position:fixed;
+  top:0;
+  right:-100%;
+  width:260px;
+  height:100vh;
+  background:#020617;
+  padding:60px 30px;
+  transition:0.4s;
+}
+
+.menu-panel.active{
+  right:0;
+}
+
+.menu-panel a{
+  display:block;
+  color:#c7d2fe;
+  text-decoration:none;
+  font-size:18px;
+  margin-bottom:22px;
+}
+
+/* ABOUT HEADER */
+.about-header{
+  padding:60px 40px 20px;
+}
+
+.about-header h1{
+  font-size:38px;
+  color:#818cf8;
+}
+
+/* CONTENT */
+.about-content{
+  padding:40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:rgba(17,24,39,0.9);
+  padding:28px;
+  border-radius:18px;
+}
+
+.card h3{
+  color:#a5b4fc;
+  margin-bottom:12px;
+}
+
+.card p{
+  color:#cbd5f5;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.icons i{
+  font-size:28px;
+  margin-right:12px;
+  color:#818cf8;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  color:#94a3b8;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">My Portfolio</div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+</nav>
+
+<!-- MENU -->
+<div class="menu-panel" id="menu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="projects.html">Projects</a>
+  <a href="skills.html">Skills</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- HEADER -->
+<section class="about-header">
+  <h1>About Me</h1>
+</section>
+
+<!-- CONTENT -->
+<section class="about-content">
+
+  <div class="card">
+    <h3>Who I Am</h3>
+    <p>
+      I am a Computer Science student with a strong interest in building
+      structured, clean and meaningful digital solutions.
+      I focus on logic, presentation and usability.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>What Defines Me</h3>
+    <p>
+      Consistency, attention to detail and the ability to turn ideas
+      into functional digital experiences.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Technical Mindset</h3>
+    <div class="icons">
+      <i class="fas fa-code"></i>
+      <i class="fas fa-laptop-code"></i>
+      <i class="fas fa-database"></i>
+      <i class="fas fa-brain"></i>
+    </div>
+    <p style="margin-top:10px">
+      I enjoy problem-solving, system thinking and creating
+      visually clean yet powerful interfaces.
+    </p>
+  </div>
+
+</section>
+
+<footer>© 2025 Professional Portfolio</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

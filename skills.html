@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:
+  linear-gradient(rgba(15,23,42,0.93),rgba(15,23,42,0.93)),
+  url("background.jpg");
+  background-size:cover;
+  background-position:center;
+  color:white;
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 40px;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:600;
+  color:#a5b4fc;
+}
+
+.hamburger{
+  cursor:pointer;
+}
+.hamburger div{
+  width:26px;
+  height:3px;
+  background:#a5b4fc;
+  margin:5px 0;
+}
+
+/* MENU */
+.menu-panel{
+  position:fixed;
+  top:0;
+  right:-100%;
+  width:260px;
+  height:100vh;
+  background:#020617;
+  padding:60px 30px;
+  transition:0.4s;
+  z-index:1000;
+}
+.menu-panel.active{ right:0; }
+.menu-panel a{
+  display:block;
+  color:#c7d2fe;
+  text-decoration:none;
+  font-size:18px;
+  margin-bottom:22px;
+}
+
+/* HEADER */
+.header{
+  padding:60px 40px 20px;
+}
+.header h1{
+  font-size:38px;
+  color:#818cf8;
+}
+
+/* SKILLS GRID */
+.skills-section{
+  padding:40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:30px;
+}
+
+.skill-card{
+  background:rgba(17,24,39,0.9);
+  border-radius:18px;
+  padding:25px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.skill-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 8px 25px rgba(0,0,0,0.3);
+}
+
+.skill-card i{
+  font-size:36px;
+  color:#6366f1;
+  margin-bottom:12px;
+}
+
+.skill-card h3{
+  color:#a5b4fc;
+  margin-bottom:10px;
+}
+
+.skill-card p{
+  color:#cbd5f5;
+  font-size:14px;
+  line-height:1.5;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  font-size:14px;
+  color:#94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">My Portfolio</div>
+  <div class="hamburger" onclick="toggleMenu()">
+    <div></div><div></div><div></div>
+  </div>
+</nav>
+
+<!-- MENU -->
+<div class="menu-panel" id="menu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="projects.html">Projects</a>
+  <a href="skills.html">Skills</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- HEADER -->
+<section class="header">
+  <h1>Skills</h1>
+</section>
+
+<!-- SKILLS GRID -->
+<section class="skills-section">
+
+  <div class="skill-card">
+    <i class="fas fa-laptop-code"></i>
+    <h3>Python</h3>
+    <p>Programming language used for ML, AI, and backend projects.</p>
+  </div>
+
+  <div class="skill-card">
+    <i class="fas fa-brain"></i>
+    <h3>Machine Learning</h3>
+    <p>Applied ML techniques: classification, prediction, dataset analysis.</p>
+  </div>
+
+  <div class="skill-card">
+    <i class="fas fa-chart-line"></i>
+    <h3>Data Analytics</h3>
+    <p>Analyzing data patterns and generating actionable insights.</p>
+  </div>
+
+  <div class="skill-card">
+    <i class="fas fa-table"></i>
+    <h3>Power BI</h3>
+    <p>Creating dashboards and visualizations to present data clearly.</p>
+  </div>
+
+  <div class="skill-card">
+    <i class="fas fa-database"></i>
+    <h3>Database & SQL</h3>
+    <p>Handling datasets, queries, and structured storage for projects.</p>
+  </div>
+
+  <div class="skill-card">
+    <i class="fas fa-mobile-alt"></i>
+    <h3>Mobile App Development</h3>
+    <p>Designing and developing apps with goal-tracking and interactive features.</p>
+  </div>
+
+</section>
+
+<footer>© 2025 Professional Portfolio</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
